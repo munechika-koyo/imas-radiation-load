@@ -3,10 +3,10 @@ name = "imas-radiation-load"
 description = "IMAS-based workflows for component radiation-load calculations"
 channels = ["conda-forge"]
 platforms = [
-  { platform = "linux-64" },
-  { platform = "linux-aarch64" },
-  { platform = "osx-64", macos = "14.0" },
-  { platform = "osx-arm64", macos = "14.0" },
+  { subdir = "linux-64" },
+  { subdir = "linux-aarch64" },
+  { subdir = "osx-64", macos = "14.0" },
+  { subdir = "osx-arm64", macos = "14.0" },
 ]
 preview = ["pixi-build"]
 
@@ -20,8 +20,7 @@ python = [
 ]
 
 [dependencies]
-# 0.8.1 fixes radiation emitter definition.
-cherab-imas = { git = "https://github.com/cherab/imas.git", branch = "develop" }
+cherab-imas = ">=0.8.1"
 cherab-stubs = "*"
 xarray = "*"
 jinja2 = ">=3.1,<4"
@@ -198,11 +197,7 @@ lint = {
 }
 
 [feature.visualize.dependencies]
-paraview = "*"
-vtk-base = ">=9.1"
-
-[feature.visualize.pypi-dependencies]
-imas-paraview = { version = "==2.4.0", extras = ["standalone"] }
+imas-paraview = "*"
 
 [feature.visualize.activation.env]
 RADLOAD_VIEW_EXPORT_SUBDIR = "visualization"  # Relative to the output IMAS entry.
@@ -210,9 +205,6 @@ RADLOAD_VIEW_EXPORT_SUBDIR = "visualization"  # Relative to the output IMAS entr
 [feature.visualize.tasks.paraview]
 description = "🖥️ Launch ParaView with IMAS plugins enabled."
 cmd = "paraview"
-env = {
-  PV_PLUGIN_PATH = "$(python -c 'import imas_paraview; print(imas_paraview.__path__[0])')/plugins",
-}
 
 [feature.visualize.tasks.view-results]
 description = "🌈 View power density and standard errors in one scene, or export saved viewpoints."
